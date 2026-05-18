@@ -1,0 +1,343 @@
+/* ============================================================
+   HERO BANNER — Gently Baby Style
+   File: assets/hero-banner.css
+   ============================================================ */
+
+/* ── Fonts ──────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+/* ── Wrapper ─────────────────────────────────────────────── */
+.hb-wrapper {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  width: 100%;
+}
+
+/* ══════════════════════════════════════════════════════════
+   SLIDER
+   Specs: width 1180 | height 561 | top 205 | left 50 | gap 42
+══════════════════════════════════════════════════════════ */
+.hb-slider {
+  position: relative;
+  width: 1180px;
+  height: 561px;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 20px;
+  margin-top: 205px;
+  margin-left: 50px;
+  opacity: 1;
+  transform: rotate(0deg);
+}
+
+/* ── Single slide ─────────────────────────────────────────── */
+.hb-slide {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--slide-bg, #eef2f7);
+  width: 1180px;
+  max-width: 100%;
+  height: 561px;
+  padding: 0 0 0 60px;
+  gap: 42px;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hb-slide.is-active {
+  display: flex;
+  animation: hb-fade-in 0.6s ease forwards;
+}
+
+@keyframes hb-fade-in {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ── Slide content (left) ─────────────────────────────────── */
+.hb-slide__content {
+  flex: 0 0 auto;
+  width: 420px;
+  max-width: 42%;
+  z-index: 1;
+  padding: 0;
+}
+
+.hb-slide__heading {
+  font-size: 40px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.15;
+  margin: 0 0 20px;
+  letter-spacing: -0.02em;
+}
+
+.hb-slide__subtext {
+  font-size: 15px;
+  font-weight: 400;
+  color: #4b5563;
+  line-height: 1.75;
+  margin: 0 0 32px;
+}
+
+.hb-slide__btn {
+  display: inline-block;
+  padding: 14px 30px;
+  background: #2563eb;
+  color: #fff;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.25s, transform 0.2s;
+}
+
+.hb-slide__btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+/* ── Slide media (right) — full height, flush ke kanan ────── */
+.hb-slide__media {
+  flex: 1;
+  height: 561px;
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+.hb-slide__img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  border-radius: 0 20px 20px 0;
+}
+
+.hb-slide__placeholder {
+  width: 100%;
+  opacity: 0.2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hb-ph-svg {
+  width: 60%;
+  height: auto;
+}
+
+/* ── Dots ─────────────────────────────────────────────────── */
+.hb-dots {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+.hb-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: #cbd5e1;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.3s, width 0.3s, border-radius 0.3s;
+}
+
+.hb-dot.is-active {
+  background: #2563eb;
+  width: 30px;
+  border-radius: 5px;
+}
+
+/* ══════════════════════════════════════════════════════════
+   KATEGORI
+══════════════════════════════════════════════════════════ */
+.hb-categories {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 0 48px;
+}
+
+.hb-categories__inner {
+  padding: 0 4px;
+}
+
+.hb-categories__title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0 0 20px;
+  letter-spacing: -0.01em;
+}
+
+/* ── Category grid — auto columns, wraps at breakpoints ──── */
+.hb-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 16px;
+}
+
+/* ── Category card ─────────────────────────────────────────── */
+.hb-cat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #1a1a2e;
+  transition: transform 0.25s;
+}
+
+.hb-cat-card:hover {
+  transform: translateY(-4px);
+}
+
+.hb-cat-card__img-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hb-cat-card__img-wrap--placeholder svg {
+  width: 60%;
+  height: 60%;
+  opacity: 0.25;
+}
+
+.hb-cat-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.hb-cat-card:hover .hb-cat-card__img {
+  transform: scale(1.05);
+}
+
+.hb-cat-card__label {
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  color: #1a1a2e;
+  line-height: 1.3;
+}
+
+/* ══════════════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════════════ */
+@media (max-width: 1280px) {
+  .hb-slider {
+    width: 100%;
+    height: auto;
+    margin-left: 0;
+    margin-top: 0;
+  }
+
+  .hb-slide {
+    width: 100%;
+    height: auto;
+    min-height: 420px;
+  }
+
+  .hb-slide__media {
+    height: 420px;
+  }
+}
+
+@media (max-width: 900px) {
+  .hb-slide {
+    min-height: 360px;
+    padding: 0 0 0 40px;
+    gap: 24px;
+  }
+
+  .hb-slide__content {
+    max-width: 48%;
+    width: auto;
+  }
+
+  .hb-slide__heading {
+    font-size: 28px;
+  }
+
+  .hb-slide__media {
+    height: 360px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hb-slider {
+    border-radius: 14px;
+    margin: 12px 0;
+  }
+
+  .hb-slide {
+    flex-direction: column-reverse;
+    padding: 28px 24px 64px;
+    min-height: unset;
+    height: auto;
+    text-align: center;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .hb-slide__content {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .hb-slide__media {
+    height: 240px;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hb-slide__img {
+    border-radius: 12px;
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hb-slide__btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .hb-cat-grid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hb-slide__heading {
+    font-size: 22px;
+  }
+
+  .hb-slide__media {
+    height: 200px;
+  }
+
+  .hb-cat-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+}
